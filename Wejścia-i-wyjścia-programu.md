@@ -7,4 +7,4 @@ Wejścia:
 Wyjścia:
 
 1. Eventy generowane dla zarejestrowanych listenerów informujące o zmianie zaznaczenia
-TODO może coś na kliknięciu na słupek?
+2. TODO może coś na kliknięciu na słupek?
