@@ -1,0 +1,10 @@
+Wejścia:
+
+1. Nieposortowane dane
+2. Wybrany sposób grupowania
+3. Rejestracja listenerów dla eventów zmiany zaznaczenia
+
+Wyjścia:
+
+1. Eventy generowane dla zarejestrowanych listenerów informujące o zmianie zaznaczenia
+TODO może coś na kliknięciu na słupek?
