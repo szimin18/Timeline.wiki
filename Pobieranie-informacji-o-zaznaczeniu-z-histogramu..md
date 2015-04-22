@@ -1,0 +1,5 @@
+#Pobieranie informacji o zaznaczeniu z histogramu.
+Na histogramie rysowany jest suwak o zmiennej szerokości i pozycji. Histogram będzie posiadał mechanizm listenerów powiadamiających o zmianie położenia lub rozmiaru suwaka. Wszystkie zarejestrowane listenery powiadamiane są o każdej takiej zmianie.  
+Obiekt zdarzenia przesyłany wraz z powiadomieniem będzie zawierał informację o połeżeniu początku i końcu suwaka wyrażoną jako czas. Ponadto bedzie zawierał flagę informującą czy ruch suwaka się zakończył oraz metodę umożliwiającą pobranie listy zdarzeń które zaszły w przedziale określonym przez suwak.
+Za zakończenie ruchu uznajemy moment puszczenia przycisku myszy, który zainicjował ruch lub brak zmiany pozycji suwaka przez dłużej niż pół sekundy.  
+Ten sposób obsługi eventów powinien być stosunkowo wydajny. Suwak da się przesuwać tylko o wielokrotność szerokości jednego słupka histogramu. Ograniczy to ilość tworzonych obiektów eventów. Ponadto obiekt eventu zawiera tylko podstawowe informacje i jego stworzenie stanowi małe obciążenie dla programu. Jedyna pracochłonna metoda - przefiltrowanie listy zdarzeń - wywoływana jest tylko na żądanie użytkownika.
