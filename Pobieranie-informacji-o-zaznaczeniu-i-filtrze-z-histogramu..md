@@ -4,8 +4,8 @@ Obiekt zdarzenia przesyłany wraz z powiadomieniem będzie zawierał informację
 Ten sposób obsługi eventów powinien być stosunkowo wydajny. Suwak da się przesuwać tylko o wielokrotność szerokości jednego słupka histogramu. Ograniczy to ilość tworzonych obiektów eventów. Ponadto obiekt eventu zawiera tylko podstawowe informacje i jego stworzenie stanowi małe obciążenie dla programu. Jedyna pracochłonna metoda - przefiltrowanie listy zdarzeń - wywoływana jest tylko na żądanie użytkownika.
 ### Interfejs
 klasa `HistogramFilterChangeEvent`:
-    Histogram getSource() // zwraca histogram, na którym nastąpiła zmiana filtra.
-    Date getBeginning()   // zwraca czas rozpoczęcia obecnego obszaru wybranego do filtra
-    Date getEnd()         // zwraca czas zakończenia obecnego obszaru wybranego do filtra
-    List<TimelineCategory> getFilteredEvents()  
-                          // filtruje listę eventów i zwraca tylko te, które znalazły się w wybranym przedziale
+     Histogram getSource() // zwraca histogram, na którym nastąpiła zmiana filtra.
+     Date getBeginning()   // zwraca czas rozpoczęcia obecnego obszaru wybranego do filtra
+     Date getEnd()         // zwraca czas zakończenia obecnego obszaru wybranego do filtra
+     List<TimelineCategory> getFilteredEvents()  
+                           // filtruje listę eventów i zwraca tylko te, które znalazły się w wybranym przedziale
