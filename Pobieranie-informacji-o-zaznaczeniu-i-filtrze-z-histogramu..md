@@ -7,7 +7,21 @@ Ten sposób obsługi eventów powinien być stosunkowo wydajny. Suwak da się pr
 
 ### Interfejs
 klasa `HistogramFilterChangeEvent`:
-* `Histogram getSource()` - zwraca histogram, na którym nastąpiła zmiana filtra.
+* `Histogram getSource()` - zwraca histogram, na którym nastąpiła zmiana filtra
 * `Date getBeginning()` - zwraca czas rozpoczęcia obecnego obszaru wybranego do filtra
 * `Date getEnd()` - zwraca czas zakończenia obecnego obszaru wybranego do filtra
 * `List<TimelineCategory> getFilteredEvents()` - filtruje listę eventów i zwraca tylko te, które znalazły się w wybranym przedziale
+
+interfejs `HistogramFilterChangeListener':
+* `void filterChanged(HistogramFilterChangeEvent event)` - metoda wywoływana jako reakcja na wystąpienie eventu 
+
+## Pobieranie informacji o zaznaczeniu danych
+Dowolny element na histogramie może zostać kliknięty co powoduje dodanie go do zaznaczenia, lub - jeśli już wcześniej był zaznaczony - wykluczenie go z niego. Podobnie jak w wypadku filtrowania istnieje event informujący o zmianie zaznaczenia.
+
+### Interfejs
+klasa `HistogramSelectionChangeEvent`:
+* `Histogram getSource()` - zwraca histogram, na którym nastąpiła zmiana filtra
+* `List<TimelineEvent> getSelectedEvents()` - tworzy i zwraca listę wszystkich eventów, które należą do zaznaczonych elementów histogramu
+
+interfejs `HistogramSelectionChangeListener':
+* `void selectionChanged(HistogramSelectionChangeEvent event)` - metoda wywoływana jako reakcja na wystąpienie eventu 
