@@ -31,7 +31,7 @@ Dowolny element na zegarze może zostać kliknięty co powoduje wysłanie zdarze
 
 
 ### API
-interfejs `IClockSelectionListener':
+interfejs `IClockSelectionListener`:
 
 * `public void selectionRemoved()` - informuje o usunięciu zaznaczenia
 * `public void selectionChanged(DayOfWeek dayOfWeek, String hourDescription)` - informuje o wybraniu elementu (dzień i zakres godzin)
