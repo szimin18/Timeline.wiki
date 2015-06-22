@@ -30,12 +30,14 @@ Interfejs `HistogramSelectionChangeListener':
 
 # Zegar
 
-## Pobieranie informacji o zaznaczeniu danych
-Dowolny element na zegarze może zostać kliknięty co powoduje wysłanie zdarzenia informującego o jego zaznaczeniu
+## Tworzenie nowej instancji
 
+Stworzenie nowej instancji zegara odbywa się przez wywołanie statycznej metody `newInstance` klasy `Clock`. Metoda ta przyjmuje jeden lub cztery parametry. Obowiązkowym parametrem jest lista obiektów klasy `TimelineDataSet` będących źródłem danych dla wykresu kołowego. Opcjonalnie można także przekazać 3 argumenty klasy `Color` odpowiadające kolejno bazowemu kolorowi elementów wykresu, kolorowi podświetlonych elementów wykresu oraz kolorowi elementów zaznaczonych. Obiekt zwrócony przez metodę `newInstance` jest klasy Clock, która rozszerza bezpośrednio klasę `Pane`, a więc może być obsługiwany jak zwykły obiekt graficzny technologii JavaFX.
+
+## Pobieranie informacji o zaznaczeniu danych
+Dowolny element na zegarze może zostać kliknięty co powoduje wysłanie zdarzenia informującego o aktualnym zaznaczeniu.
 
 ### API
 Interfejs `IClockSelectionListener`:
 
-* `public void selectionRemoved()` - informuje o usunięciu zaznaczenia
-* `public void selectionChanged(DayOfWeek dayOfWeek, String hourDescription)` - informuje o wybraniu elementu (dzień i zakres godzin)
+* `public void selectionChanged(ClockSelectionEvent event)` - informuje o zmianie zaznaczenia. Dodatkowe informacje można uzyskać z obiektu `event`
