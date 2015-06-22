@@ -34,7 +34,7 @@ Interfejs `HistogramSelectionChangeListener':
 
 Stworzenie nowej instancji zegara odbywa się przez wywołanie statycznej metody `newInstance` klasy `Clock`. Metoda ta przyjmuje jeden lub cztery parametry. Obowiązkowym parametrem jest lista obiektów klasy `TimelineDataSet` będących źródłem danych dla wykresu kołowego. Opcjonalnie można także przekazać trzy argumenty klasy `Color` odpowiadające kolejno bazowemu kolorowi elementów wykresu, kolorowi podświetlonych elementów wykresu oraz kolorowi elementów zaznaczonych. Obiekt zwrócony przez metodę `newInstance` jest klasy Clock, która rozszerza bezpośrednio klasę `Pane`, a więc może być obsługiwany jak zwykły obiekt graficzny technologii JavaFX.
 
-# API
+### API
 Klasa `Clock`:
 
 * `public Clock newInstance(List<TimelineDataSet> timelineDataSets)` - tworzy instancję zegara w oparciu o przekazane zbiory danych
