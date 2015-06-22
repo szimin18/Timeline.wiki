@@ -1,4 +1,6 @@
-## Pobieranie informacji o filtrowaniu danych (Histogram)
+# Histogram
+
+## Pobieranie informacji o filtrowaniu danych
 Na histogramie rysowany jest suwak o zmiennej szerokości i pozycji. Histogram będzie posiadał mechanizm listenerów powiadamiających o zmianie położenia lub rozmiaru suwaka. Wszystkie zarejestrowane listenery powiadamiane są o każdej takiej zmianie.
   
 Obiekt zdarzenia przesyłany wraz z powiadomieniem będzie zawierał informację o położeniu początku i końcu suwaka wyrażoną jako czas. Ponadto będzie zawierał metodę umożliwiającą pobranie listy zdarzeń które zaszły w przedziale określonym przez suwak.
@@ -15,7 +17,7 @@ klasa `HistogramFilterChangeEvent`:
 interfejs `HistogramFilterChangeListener`:
 * `void filterChanged(HistogramFilterChangeEvent event)` - metoda wywoływana jako reakcja na wystąpienie eventu 
 
-## Pobieranie informacji o zaznaczeniu danych (Histogram)
+## Pobieranie informacji o zaznaczeniu danych
 Dowolny element na histogramie może zostać kliknięty co powoduje dodanie go do zaznaczenia, lub - jeśli już wcześniej był zaznaczony - wykluczenie go z niego. Podobnie jak w wypadku filtrowania istnieje event informujący o zmianie zaznaczenia.
 
 ### API
@@ -26,7 +28,9 @@ klasa `HistogramSelectionChangeEvent`:
 interfejs `HistogramSelectionChangeListener':
 * `void selectionChanged(HistogramSelectionChangeEvent event)` - metoda wywoływana jako reakcja na wystąpienie eventu 
 
-## Pobieranie informacji o zaznaczeniu danych (Zegar)
+# Zegar
+
+## Pobieranie informacji o zaznaczeniu danych
 Dowolny element na zegarze może zostać kliknięty co powoduje wysłanie zdarzenia informującego o jego zaznaczeniu
 
 
