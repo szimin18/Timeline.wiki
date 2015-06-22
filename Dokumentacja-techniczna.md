@@ -43,7 +43,7 @@ Klasa `Clock`:
 ## Pobieranie informacji o zaznaczeniu danych
 Dowolny element na zegarze może zostać kliknięty co powoduje wysłanie zdarzenia informującego o aktualnym zaznaczeniu.
 
-##### API
+### API
 Klasa `ClockSelectionEvent`:
 
 * `public Iterable<TimelineEvnt> getSelectedEvents()` - zwraca obiekt do iteracji po zdarzeniach należących do zaznaczenia. Ewaluacja zdarzeń jest leniwa.
