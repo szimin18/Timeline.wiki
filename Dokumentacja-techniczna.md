@@ -1,3 +1,11 @@
+# Model danych
+
+Opis..
+
+### API
+
+API..
+
 # Histogram
 
 ## Pobieranie informacji o filtrowaniu danych
