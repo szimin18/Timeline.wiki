@@ -8,13 +8,13 @@ Obiekt zdarzenia przesyłany wraz z powiadomieniem będzie zawierał informację
 Ten sposób obsługi eventów powinien być stosunkowo wydajny. Suwak da się przesuwać tylko o wielokrotność szerokości jednego słupka histogramu. Ograniczy to ilość tworzonych obiektów eventów. Ponadto obiekt eventu zawiera tylko podstawowe informacje i jego stworzenie stanowi małe obciążenie dla programu. Jedyna pracochłonna metoda - przefiltrowanie listy zdarzeń - wywoływana jest tylko na żądanie użytkownika.
 
 ### API
-klasa `HistogramFilterChangeEvent`:
+Klasa `HistogramFilterChangeEvent`:
 * `Histogram getSource()` - zwraca histogram, na którym nastąpiła zmiana filtra
 * `Date getBeginning()` - zwraca czas rozpoczęcia obecnego obszaru wybranego do filtra
 * `Date getEnd()` - zwraca czas zakończenia obecnego obszaru wybranego do filtra
 * `List<TimelineCategory> getFilteredEvents()` - filtruje listę eventów i zwraca tylko te, które znalazły się w wybranym przedziale
 
-interfejs `HistogramFilterChangeListener`:
+Interfejs `HistogramFilterChangeListener`:
 * `void filterChanged(HistogramFilterChangeEvent event)` - metoda wywoływana jako reakcja na wystąpienie eventu 
 
 ## Pobieranie informacji o zaznaczeniu danych
@@ -25,7 +25,7 @@ klasa `HistogramSelectionChangeEvent`:
 * `Histogram getSource()` - zwraca histogram, na którym nastąpiła zmiana filtra
 * `List<TimelineEvent> getSelectedEvents()` - tworzy i zwraca listę wszystkich eventów, które należą do zaznaczonych elementów histogramu
 
-interfejs `HistogramSelectionChangeListener':
+Interfejs `HistogramSelectionChangeListener':
 * `void selectionChanged(HistogramSelectionChangeEvent event)` - metoda wywoływana jako reakcja na wystąpienie eventu 
 
 # Zegar
@@ -35,7 +35,7 @@ Dowolny element na zegarze może zostać kliknięty co powoduje wysłanie zdarze
 
 
 ### API
-interfejs `IClockSelectionListener`:
+Interfejs `IClockSelectionListener`:
 
 * `public void selectionRemoved()` - informuje o usunięciu zaznaczenia
 * `public void selectionChanged(DayOfWeek dayOfWeek, String hourDescription)` - informuje o wybraniu elementu (dzień i zakres godzin)
