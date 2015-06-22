@@ -32,12 +32,29 @@ Interfejs `HistogramSelectionChangeListener':
 
 ## Tworzenie nowej instancji
 
-Stworzenie nowej instancji zegara odbywa się przez wywołanie statycznej metody `newInstance` klasy `Clock`. Metoda ta przyjmuje jeden lub cztery parametry. Obowiązkowym parametrem jest lista obiektów klasy `TimelineDataSet` będących źródłem danych dla wykresu kołowego. Opcjonalnie można także przekazać 3 argumenty klasy `Color` odpowiadające kolejno bazowemu kolorowi elementów wykresu, kolorowi podświetlonych elementów wykresu oraz kolorowi elementów zaznaczonych. Obiekt zwrócony przez metodę `newInstance` jest klasy Clock, która rozszerza bezpośrednio klasę `Pane`, a więc może być obsługiwany jak zwykły obiekt graficzny technologii JavaFX.
+Stworzenie nowej instancji zegara odbywa się przez wywołanie statycznej metody `newInstance` klasy `Clock`. Metoda ta przyjmuje jeden lub cztery parametry. Obowiązkowym parametrem jest lista obiektów klasy `TimelineDataSet` będących źródłem danych dla wykresu kołowego. Opcjonalnie można także przekazać trzy argumenty klasy `Color` odpowiadające kolejno bazowemu kolorowi elementów wykresu, kolorowi podświetlonych elementów wykresu oraz kolorowi elementów zaznaczonych. Obiekt zwrócony przez metodę `newInstance` jest klasy Clock, która rozszerza bezpośrednio klasę `Pane`, a więc może być obsługiwany jak zwykły obiekt graficzny technologii JavaFX.
+
+# API
+Klasa `Clock`:
+
+* `public Clock newInstance(List<TimelineDataSet> timelineDataSets)` - tworzy instancję zegara w oparciu o przekazane zbiory danych
+* `public static Clock newInstance(List<TimelineDataSet> timelineDataSets, Color chartBaseColor, Color chartHighlightedColor, Color chartSelectedColor)` - jak wyżej, przyjmuje także trzy argumenty odpowiadjące kolorom na wykresie: bazowemu, podświetlenia oraz zaznaczenia
 
 ## Pobieranie informacji o zaznaczeniu danych
 Dowolny element na zegarze może zostać kliknięty co powoduje wysłanie zdarzenia informującego o aktualnym zaznaczeniu.
 
 ### API
+Klasa `ClockSelectionEvent`:
+
+* `public Iterable<TimelineEvnt> getSelectedEvents()` - zwraca obiekt do iteracji po zdarzeniach należących do zaznaczenia. Ewaluacja zdarzeń jest leniwa.
+* `public boolean isSliceSelected(DayOfWeek dayOfWeek, int hour)` - sprawdza, czy element wykresu odpowiadający podanemu dniowi tygodnia i podanej godzinie należy do zaznaczonych elementów wykresu
+* `public int getSelectedEventsCount()` - zwraca ilość wydarzeń należących do zaznaczenia, ewaluacja NIE jest leniwa
+
 Interfejs `IClockSelectionListener`:
 
 * `public void selectionChanged(ClockSelectionEvent event)` - informuje o zmianie zaznaczenia. Dodatkowe informacje można uzyskać z obiektu `event`
+
+Klasa `Clock`:
+
+* `public void addSelectionListener(IClockSelectionListener listener)` - dodaje listenera nasłuchującego na zdarzenia związane ze zmianą zaznaczenia
+* `public void removeSelectionListener(IClockSelectionListener listener)` - usuwa listenera nasłuchującego na zdarzenia związane ze zmianą zaznaczenia
