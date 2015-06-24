@@ -1,10 +1,12 @@
 # Model danych
 
-Opis..
+Moduł Timeline przyjmuje dane w postaci obiektów klasy TimelineDataSet. Klasa ta jest agregatem obiektów klasy TimelineEvent. Pojedynczy TimelineEvent zawiera informacje o punkcie w czasie.
 
 ### API
 
-API..
+Obiekt TimelineEvent tworzony jest za pomocą metody statycznej: `TimelineEvent.newInstance(Date dateTime)`, która przyjmuje datę i czas i najej podstawie tworzy punkt w czasie o unikatowym ID.
+
+Obiekt TimelineDataSet tworzony jest za pomocą konstruktora `TimelineDataSet(List<TimelineEvent> unsortedEvents, Color color)` przyjmujacego jako parametry listę wydarzeń, która nie musi być posortowana oraz kolor, który zostanie użyty do reprezentacji danych z danego DataSetu.
 
 # Histogram
 
@@ -16,6 +18,12 @@ Obiekt zdarzenia przesyłany wraz z powiadomieniem będzie zawierał informację
 Ten sposób obsługi eventów powinien być stosunkowo wydajny. Suwak da się przesuwać tylko o wielokrotność szerokości jednego słupka histogramu. Ograniczy to ilość tworzonych obiektów eventów. Ponadto obiekt eventu zawiera tylko podstawowe informacje i jego stworzenie stanowi małe obciążenie dla programu. Jedyna pracochłonna metoda - przefiltrowanie listy zdarzeń - wywoływana jest tylko na żądanie użytkownika.
 
 ### API
+Tworzenie:
+Klasa posiada dwa publiczne konstruktory:
+* `Histogram(List<TimelineDataSet> timelineDataSets, GroupingMethod groupingMethod)`
+* `Histogram(List<TimelineDataSet> timelineDataSets)`
+Przyjmują one listę zbiorów danych, które mają być przedstawione na histogramie oraz - opcjonalnie - metodę grupowania.
+
 Klasa `HistogramFilterChangeEvent`:
 * `Histogram getSource()` - zwraca histogram, na którym nastąpiła zmiana filtra
 * `Date getBeginning()` - zwraca czas rozpoczęcia obecnego obszaru wybranego do filtra
@@ -29,7 +37,9 @@ Interfejs `HistogramFilterChangeListener`:
 Dowolny element na histogramie może zostać kliknięty co powoduje dodanie go do zaznaczenia, lub - jeśli już wcześniej był zaznaczony - wykluczenie go z niego. Podobnie jak w wypadku filtrowania istnieje event informujący o zmianie zaznaczenia.
 
 ### API
-klasa `HistogramSelectionChangeEvent`:
+Tworzenie:
+
+Klasa `HistogramSelectionChangeEvent`:
 * `Histogram getSource()` - zwraca histogram, na którym nastąpiła zmiana filtra
 * `List<TimelineEvent> getSelectedEvents()` - tworzy i zwraca listę wszystkich eventów, które należą do zaznaczonych elementów histogramu
 
