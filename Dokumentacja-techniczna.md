@@ -24,6 +24,12 @@ Obiekt zdarzenia przesyłany wraz z powiadomieniem będzie zawierał informację
 Ten sposób obsługi eventów powinien być stosunkowo wydajny. Suwak da się przesuwać tylko o wielokrotność szerokości jednego słupka histogramu. Ograniczy to ilość tworzonych obiektów eventów. Ponadto obiekt eventu zawiera tylko podstawowe informacje i jego stworzenie stanowi małe obciążenie dla programu. Jedyna pracochłonna metoda - przefiltrowanie listy zdarzeń - wywoływana jest tylko na żądanie użytkownika.
 
 ### API
+
+Klasa `Histogram`:
+
+* `public void addFilterChangeListener(HistogramFilterChangeListener listener)` - dodaje listenera nasłuchującego na zdarzenia związane ze zmianą filtra
+* `public void removeFilterChangeListener(HistogramFilterChangeListener listener)` - usuwa listenera nasłuchującego na zdarzenia związane ze zmianą filtra
+
 Klasa `HistogramFilterChangeEvent`:
 * `Histogram getSource()` - zwraca histogram, na którym nastąpiła zmiana filtra
 * `Date getBeginning()` - zwraca czas rozpoczęcia obecnego obszaru wybranego do filtra
@@ -37,6 +43,12 @@ Interfejs `HistogramFilterChangeListener`:
 Dowolny element na histogramie może zostać kliknięty co powoduje dodanie go do zaznaczenia, lub - jeśli już wcześniej był zaznaczony - wykluczenie go z niego. Podobnie jak w wypadku filtrowania istnieje event informujący o zmianie zaznaczenia.
 
 ### API
+
+Klasa `Histogram`:
+
+* `public void addSelectionChangeListener(HistogramSelectionChangeListener listener)` - dodaje listenera nasłuchującego na zdarzenia związane ze zmianą zaznaczenia
+* `public void removeSelectionChangeListener(HistogramSelectionChangeListener listener)` - usuwa listenera nasłuchującego na zdarzenia związane ze zmianą zaznaczenia
+
 Klasa `HistogramSelectionChangeEvent`:
 * `Histogram getSource()` - zwraca histogram, na którym nastąpiła zmiana filtra
 * `List<TimelineEvent> getSelectedEvents()` - tworzy i zwraca listę wszystkich eventów, które należą do zaznaczonych elementów histogramu
