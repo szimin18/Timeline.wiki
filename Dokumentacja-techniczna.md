@@ -1,12 +1,12 @@
 # Model danych
 
-Moduł Timeline przyjmuje dane w postaci obiektów klasy TimelineDataSet. Klasa ta jest agregatem obiektów klasy TimelineEvent. Pojedynczy TimelineEvent zawiera informacje o punkcie w czasie.
+Podstawowymi obiektami reprezentującymi model danych są obiekty klasy `TimelineEvent` oraz `TimelineDataSet`. Obiekt `TimelineEvent` przedstawia pojedyncze wydarzenie umiejscowione w czasie. Obiekt `TimelineDataSet` przedstawia zbiór obiektów w czasie, grupując je i dodając im wspólną właściwość - kolor.
 
 ### API
 
-Obiekt TimelineEvent tworzony jest za pomocą metody statycznej: `TimelineEvent.newInstance(Date dateTime)`, która przyjmuje datę i czas i najej podstawie tworzy punkt w czasie o unikatowym ID.
+Obiekt `TimelineEvent` tworzony jest za pomocą metody statycznej: `TimelineEvent.newInstance(Date dateTime, Object referencedObject)`, która przyjmuje datę i czas i na jej podstawie tworzy punkt w czasie o unikatowym ID. Można także przekazać do metody obiekt powiązany z danym wydarzeniem czasowym. Można go potem pobrać z wydarzenia używając metody: `public Object getReferencedObject()`.
 
-Obiekt TimelineDataSet tworzony jest za pomocą konstruktora `TimelineDataSet(List<TimelineEvent> unsortedEvents, Color color)` przyjmujacego jako parametry listę wydarzeń, która nie musi być posortowana oraz kolor, który zostanie użyty do reprezentacji danych z danego DataSetu.
+Obiekt `TimelineDataSet` tworzony jest za pomocą konstruktora `TimelineDataSet.newInstance(List<TimelineEvent> unsortedEvents, Color color)` przyjmującego jako parametry listę wydarzeń, która nie musi być posortowana oraz kolor, który zostanie użyty do reprezentacji danych z danego DataSetu. Zamiast koloru jako drugi argument można przekazać obiekt rozszerzający `IDataSetColorProvider`. Obiekt ten generuje kolor zbioru danych mogąc do tego wykorzystać listę wydarzeń. Jest też dostępna domyślna implementacja interfejsu `IDataSetColorProvider`: `TimelineDataSet.DEFAULT_DATA_SET_COLOR_PROVIDER`.
 
 # Histogram
 
