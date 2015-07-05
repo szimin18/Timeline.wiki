@@ -74,7 +74,7 @@ Dowolny element na zegarze może zostać kliknięty co powoduje wysłanie zdarze
 ### API
 Klasa `ClockSelectionEvent`:
 
-* `public Iterable<TimelineEvnt> getSelectedEvents()` - zwraca obiekt do iteracji po zdarzeniach należących do zaznaczenia. Ewaluacja zdarzeń jest leniwa.
+* `public Iterable<TimelineEvnt> getSelectedEvents()` - zwraca obiekt do iteracji po zdarzeniach należących do zaznaczenia. Ewaluacja zdarzeń jest leniwa
 * `public boolean isSliceSelected(DayOfWeek dayOfWeek, int hour)` - sprawdza, czy element wykresu odpowiadający podanemu dniowi tygodnia i podanej godzinie należy do zaznaczonych elementów wykresu
 * `public int getSelectedEventsCount()` - zwraca ilość wydarzeń należących do zaznaczenia, ewaluacja NIE jest leniwa
 
